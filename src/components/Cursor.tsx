@@ -4,8 +4,18 @@ const Cursor = () => {
     const [position, setPosition] = useState({ x: 0, y: 0 });
     const [isHovering, setIsHovering] = useState(false);
     const [isDistorted, setIsDistorted] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
 
     useEffect(() => {
+        const checkMobile = () => {
+            const isTouch = window.matchMedia('(pointer: coarse)').matches;
+            setIsMobile(isTouch);
+        };
+
+        checkMobile();
+
+        if (isMobile) return;
+
         const handleMouseMove = (e: MouseEvent) => {
             setPosition({ x: e.clientX, y: e.clientY });
         };
@@ -31,6 +41,8 @@ const Cursor = () => {
             document.removeEventListener('mouseover', handleMouseOver);
         };
     }, []);
+
+    if (isMobile) return null;
 
     return (
         <div

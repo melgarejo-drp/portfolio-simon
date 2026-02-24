@@ -1,9 +1,10 @@
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, MeshDistortMaterial } from '@react-three/drei';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import * as THREE from 'three';
+import ReelModal from './ReelModal';
 
 const Object3D = () => {
     const meshRef = useRef<THREE.Mesh>(null);
@@ -42,6 +43,25 @@ const Hero = () => {
     const y = useTransform(scrollY, [0, 1000], [0, 300]);
     const opacity = useTransform(scrollY, [0, 500], [1, 0]);
 
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [hasBeenTriggered, setHasBeenTriggered] = useState(false);
+    const [showReelButton, setShowReelButton] = useState(false);
+
+    useEffect(() => {
+        const unsubscribe = scrollY.on('change', (latest) => {
+            if (latest > 50 && !hasBeenTriggered) {
+                setIsModalOpen(true);
+                setHasBeenTriggered(true);
+            }
+        });
+        return () => unsubscribe();
+    }, [scrollY, hasBeenTriggered]);
+
+    const handleCloseModal = () => {
+        setIsModalOpen(false);
+        setShowReelButton(true);
+    };
+
     return (
         <section id="home" className="hero-section" style={{ position: 'relative', height: '100vh', width: '100vw', overflow: 'hidden' }}>
 
@@ -69,7 +89,30 @@ const Hero = () => {
                 >
                     {t('hero.title')}<br />{t('hero.subtitle')}
                 </motion.h1>
+
+                {showReelButton && (
+                    <motion.button
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="btn distort-area"
+                        onClick={() => setIsModalOpen(true)}
+                        style={{
+                            marginTop: '2rem',
+                            pointerEvents: 'auto',
+                            padding: '0.8rem 1.6rem',
+                            fontSize: '0.9rem',
+                            display: 'flex',
+                            gap: '0.5rem',
+                            alignItems: 'center'
+                        }}
+                    >
+                        <span>▶</span> Mira mi reel
+                    </motion.button>
+                )}
             </motion.div>
+
+            {/* Reel Modal */}
+            <ReelModal isOpen={isModalOpen} onClose={handleCloseModal} />
 
             {/* Scroll Indicator */}
             <motion.div
