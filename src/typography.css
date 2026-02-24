@@ -1,0 +1,51 @@
+/* =========================================================
+   TIPOGRAFÍA PRIMARIA: ANYBODY (VARIABLE FONT)
+   =========================================================
+   Aquí puedes modificar los parámetros variables de tu tipografía
+   para cada tamaño de texto o título en tu web de forma independiente.
+   
+   Anybody soporta los ejes de:
+   - wght (Grosor): 100 a 900
+   - wdth (Ancho): 50 a 150
+   - slnt (Inclinación): 0 a -15
+========================================================= */
+
+:root {
+    --font-primary-family: 'Anybody', sans-serif;
+
+    /* =========================================================
+     TEXTO ENORME (.text-huge) 
+     Corresponde a: El nombre "SIMÓN MELGAREJO" que aparece gigante en el inicio.
+  ========================================================= */
+    --font-huge-weight: 900;
+    --font-huge-width: 50;
+    --font-huge-slant: 0;
+    --font-huge-settings: "wght" var(--font-huge-weight), "wdth" var(--font-huge-width), "slnt" var(--font-huge-slant);
+
+    /* =========================================================
+     TÍTULO 1 (.text-h1)
+     Corresponde a: Títulos de sección como "ARCHIVO" o los nombres de Proyectos Destacados ("Neon Dystopia").
+  ========================================================= */
+    --font-h1-weight: 760;
+    --font-h1-width: 150;
+    --font-h1-slant: 0;
+    --font-h1-settings: "wght" var(--font-h1-weight), "wdth" var(--font-h1-width), "slnt" var(--font-h1-slant);
+
+    /* =========================================================
+     TÍTULO 2 (.text-h2)
+     Corresponde a: Títulos de divisiones importantes como "DISCIPLINA Y EXPERIENCIA", "LA LÍNEA DE TIEMPO" o los Números Crudos de Impacto ("2.4M").
+  ========================================================= */
+    --font-h2-weight: 700;
+    --font-h2-width: 130;
+    --font-h2-slant: 0;
+    --font-h2-settings: "wght" var(--font-h2-weight), "wdth" var(--font-h2-width), "slnt" var(--font-h2-slant);
+
+    /* =========================================================
+     TÍTULO 3 (.text-h3)
+     Corresponde a: Subtítulos como los nombres de los proyectos en las tarjetas de cristal (Glass Cards), "COLOR GRADE" u otras sub-secciones.
+  ========================================================= */
+    --font-h3-weight: 400;
+    --font-h3-width: 100;
+    --font-h3-slant: 0;
+    --font-h3-settings: "wght" var(--font-h3-weight), "wdth" var(--font-h3-width), "slnt" var(--font-h3-slant);
+}
