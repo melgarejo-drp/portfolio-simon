@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment, MeshDistortMaterial } from '@react-three/drei';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -44,23 +44,6 @@ const Hero = () => {
     const opacity = useTransform(scrollY, [0, 500], [1, 0]);
 
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [hasBeenTriggered, setHasBeenTriggered] = useState(false);
-    const [showReelButton, setShowReelButton] = useState(false);
-
-    useEffect(() => {
-        const unsubscribe = scrollY.on('change', (latest) => {
-            if (latest > 50 && !hasBeenTriggered) {
-                setIsModalOpen(true);
-                setHasBeenTriggered(true);
-            }
-        });
-        return () => unsubscribe();
-    }, [scrollY, hasBeenTriggered]);
-
-    const handleCloseModal = () => {
-        setIsModalOpen(false);
-        setShowReelButton(true);
-    };
 
     return (
         <section id="home" className="hero-section" style={{ position: 'relative', height: '100vh', width: '100vw', overflow: 'hidden' }}>
@@ -90,29 +73,29 @@ const Hero = () => {
                     {t('hero.title')}<br />{t('hero.subtitle')}
                 </motion.h1>
 
-                {showReelButton && (
-                    <motion.button
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="btn distort-area"
-                        onClick={() => setIsModalOpen(true)}
-                        style={{
-                            marginTop: '2rem',
-                            pointerEvents: 'auto',
-                            padding: '0.8rem 1.6rem',
-                            fontSize: '0.9rem',
-                            display: 'flex',
-                            gap: '0.5rem',
-                            alignItems: 'center'
-                        }}
-                    >
-                        <span>▶</span> Mira mi reel
-                    </motion.button>
-                )}
+                <motion.button
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1], delay: 1 }}
+                    className="btn distort-area"
+                    onClick={() => setIsModalOpen(true)}
+                    aria-haspopup="dialog"
+                    style={{
+                        marginTop: '2rem',
+                        pointerEvents: 'auto',
+                        padding: '0.8rem 1.6rem',
+                        fontSize: '0.9rem',
+                        display: 'flex',
+                        gap: '0.5rem',
+                        alignItems: 'center'
+                    }}
+                >
+                    <span aria-hidden="true">▶</span> {t('hero.reelCta')}
+                </motion.button>
             </motion.div>
 
-            {/* Reel Modal */}
-            <ReelModal isOpen={isModalOpen} onClose={handleCloseModal} />
+            {/* Reel Modal — se abre únicamente cuando el visitante lo pide */}
+            <ReelModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
 
             {/* Scroll Indicator */}
             <motion.div

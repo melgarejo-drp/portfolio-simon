@@ -17,7 +17,8 @@ const resources = {
             "hero": {
                 "scroll": "Scroll",
                 "title": "SIMÓN MELGAREJO",
-                "subtitle": "FILMMAKER & EDITOR"
+                "subtitle": "FILMMAKER & EDITOR",
+                "reelCta": "Watch my reel"
             },
             "roles": {
                 "title": "DISCIPLINE & EXPERTISE",
@@ -107,7 +108,8 @@ const resources = {
             "hero": {
                 "scroll": "Deslizar",
                 "title": "SIMÓN MELGAREJO",
-                "subtitle": "FILMMAKER & EDITOR"
+                "subtitle": "FILMMAKER & EDITOR",
+                "reelCta": "Mira mi reel"
             },
             "roles": {
                 "title": "DISCIPLINA Y EXPERIENCIA",
@@ -195,5 +197,12 @@ i18n
             escapeValue: false
         }
     });
+
+// Mantiene el atributo lang del documento sincronizado con el idioma activo
+// (accesibilidad para lectores de pantalla + SEO por idioma).
+document.documentElement.lang = i18n.language;
+i18n.on('languageChanged', (lng) => {
+    document.documentElement.lang = lng;
+});
 
 export default i18n;

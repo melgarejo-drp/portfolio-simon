@@ -38,10 +38,10 @@ const Footer = () => {
                         {t('nav.home', 'Inicio')}
                     </button>
                     <button onClick={() => { navigate('/'); setTimeout(() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }), 100); }} style={{ background: 'none', border: 'none', color: 'var(--color-cream)', textAlign: 'right', cursor: 'pointer', fontFamily: 'var(--font-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', fontSize: '0.9rem', transition: 'color 0.3s ease' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-green)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-cream)'}>
-                        Destacados
+                        {t('nav.highlights')}
                     </button>
                     <button onClick={() => navigate('/all-projects')} style={{ background: 'none', border: 'none', color: 'var(--color-cream)', textAlign: 'right', cursor: 'pointer', fontFamily: 'var(--font-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', fontSize: '0.9rem', transition: 'color 0.3s ease' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-green)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-cream)'}>
-                        {t('nav.gallery', 'Línea de tiempo / Archivo')}
+                        {t('nav.archive')}
                     </button>
                     <button onClick={() => { navigate('/'); setTimeout(() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }), 100); }} style={{ background: 'none', border: 'none', color: 'var(--color-cream)', textAlign: 'right', cursor: 'pointer', fontFamily: 'var(--font-primary)', textTransform: 'uppercase', letterSpacing: '0.05em', fontSize: '0.9rem', transition: 'color 0.3s ease' }} onMouseEnter={(e) => e.currentTarget.style.color = 'var(--color-green)'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--color-cream)'}>
                         {t('nav.about', 'Sobre mí')}
