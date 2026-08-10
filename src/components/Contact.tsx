@@ -1,8 +1,24 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
+// TODO: reemplazar por el correo real de contacto del negocio antes de publicar.
+const CONTACT_EMAIL = 'TU-EMAIL-AQUI@ejemplo.com';
+
 const Contact = () => {
     const { t } = useTranslation();
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [message, setMessage] = useState('');
+    const [sent, setSent] = useState(false);
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        const subject = encodeURIComponent(`Nuevo proyecto — ${name || 'contacto desde el portfolio'}`);
+        const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        setSent(true);
+    };
 
     return (
         <section id="contact" className="section-padding" style={{ backgroundColor: 'var(--color-black-light)' }}>
@@ -36,14 +52,17 @@ const Contact = () => {
                         flexDirection: 'column',
                         gap: '2rem'
                     }}
-                    onSubmit={(e) => e.preventDefault()}
+                    onSubmit={handleSubmit}
                 >
                     {/* Inputs */}
                     <div style={{ position: 'relative', width: '100%' }}>
                         <input
                             type="text"
+                            required
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
                             placeholder={t('contact.name')}
-                            aria-label="Name"
+                            aria-label={t('contact.name')}
                             style={{
                                 width: '100%',
                                 padding: '1.5rem',
@@ -64,8 +83,11 @@ const Contact = () => {
                     <div style={{ position: 'relative', width: '100%' }}>
                         <input
                             type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
                             placeholder={t('contact.email')}
-                            aria-label="Email"
+                            aria-label={t('contact.email')}
                             style={{
                                 width: '100%',
                                 padding: '1.5rem',
@@ -86,8 +108,11 @@ const Contact = () => {
                     <div style={{ position: 'relative', width: '100%' }}>
                         <textarea
                             rows={4}
+                            required
+                            value={message}
+                            onChange={(e) => setMessage(e.target.value)}
                             placeholder={t('contact.message')}
-                            aria-label="Message"
+                            aria-label={t('contact.message')}
                             style={{
                                 width: '100%',
                                 padding: '1.5rem',
@@ -107,7 +132,12 @@ const Contact = () => {
                     </div>
 
                     {/* Submit */}
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}>
+                        {sent && (
+                            <span role="status" style={{ fontSize: '0.85rem', color: 'var(--color-green)' }}>
+                                Se abrió tu cliente de correo con el mensaje listo para enviar.
+                            </span>
+                        )}
                         <button type="submit" className="btn">
                             <span>{t('contact.submit')}</span>
                         </button>

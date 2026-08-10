@@ -232,7 +232,7 @@ html.lenis {
   /* Fondo tipo cristal oscuro */
   backdrop-filter: blur(20px);
   /* Efecto blur detrás de la tarjeta */
-  -webkit-backdrop-filter: blur(300px);
+  -webkit-backdrop-filter: blur(20px);
   border: 0.5px solid rgba(255, 255, 255, 0.1);
   /* Borde sutil blanco */
   border-radius: var(--radius-glass-card);
@@ -283,4 +283,36 @@ html.lenis {
 .glass-card:hover .glass-image {
   filter: grayscale(0%);
   transform: scale(1.05);
+}
+
+/* Foco visible para navegación por teclado — el cursor custom no debe dejar
+   a los usuarios de teclado sin ninguna señal de dónde están parados. */
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 3px;
+}
+
+/* Respeta la preferencia de movimiento reducido del sistema operativo:
+   apaga el cursor custom y las animaciones puramente decorativas. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .custom-cursor {
+    display: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    * {
+      cursor: auto;
+    }
+  }
 }

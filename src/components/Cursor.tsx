@@ -7,14 +7,12 @@ const Cursor = () => {
     const [isMobile, setIsMobile] = useState(false);
 
     useEffect(() => {
-        const checkMobile = () => {
-            const isTouch = window.matchMedia('(pointer: coarse)').matches;
-            setIsMobile(isTouch);
-        };
+        const isTouch = window.matchMedia('(pointer: coarse)').matches;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const shouldDisable = isTouch || reducedMotion;
+        setIsMobile(shouldDisable);
 
-        checkMobile();
-
-        if (isMobile) return;
+        if (shouldDisable) return;
 
         const handleMouseMove = (e: MouseEvent) => {
             setPosition({ x: e.clientX, y: e.clientY });

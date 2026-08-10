@@ -26,8 +26,11 @@ const Roles = () => {
                         <motion.div
                             key={role.id}
                             className="role-card distort-area"
+                            tabIndex={0}
                             onMouseEnter={() => setHoveredID(role.id)}
                             onMouseLeave={() => setHoveredID(null)}
+                            onFocus={() => setHoveredID(role.id)}
+                            onBlur={() => setHoveredID(null)}
                             style={{
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -38,6 +41,7 @@ const Roles = () => {
                                 position: 'relative',
                                 overflow: 'hidden',
                                 cursor: 'pointer',
+                                outlineOffset: '-3px',
                             }}
                             layout
                         >

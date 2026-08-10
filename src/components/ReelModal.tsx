@@ -24,6 +24,15 @@ const ReelModal = ({ isOpen, onClose }: ReelModalProps) => {
         };
     }, [isOpen]);
 
+    useEffect(() => {
+        if (!isOpen) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [isOpen, onClose]);
+
     return (
         <AnimatePresence>
             {isOpen && (
@@ -32,6 +41,9 @@ const ReelModal = ({ isOpen, onClose }: ReelModalProps) => {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     onClick={handleBackdropClick}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label="Reel audiovisual de Simón Melgarejo"
                     style={{
                         position: 'fixed',
                         inset: 0,
@@ -61,6 +73,7 @@ const ReelModal = ({ isOpen, onClose }: ReelModalProps) => {
                     >
                         <button
                             onClick={onClose}
+                            aria-label="Cerrar reel"
                             style={{
                                 position: 'absolute',
                                 top: '1rem',

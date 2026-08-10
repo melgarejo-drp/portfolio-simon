@@ -48,6 +48,15 @@ const Navbar = () => {
         };
     }, [i18n]);
 
+    useEffect(() => {
+        if (!isMenuOpen) return;
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsMenuOpen(false);
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [isMenuOpen]);
+
     const toggleLang = () => {
         const nextLang = currentLang === 'es' ? 'en' : 'es';
         i18n.changeLanguage(nextLang);
@@ -110,21 +119,32 @@ const Navbar = () => {
                 transition: 'padding 0.1s ease-out'
             }}
         >
-            <div style={{ cursor: 'pointer' }} onClick={() => scrollTo('home')}>
+            <button
+                type="button"
+                onClick={() => scrollTo('home')}
+                aria-label={t('nav.home')}
+                style={{ cursor: 'pointer', background: 'none', border: 'none', padding: 0 }}
+            >
                 <SMLogo />
-            </div>
+            </button>
 
             <div className="nav-actions" style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
                 <div style={{ display: 'none', gap: '1.5rem' }} className="nav-links">
                     {navLinks.map(link => (
-                        <span
+                        <button
                             key={link.id}
+                            type="button"
                             onClick={() => scrollTo(link.id)}
+                            aria-current={activeSection === link.id ? 'true' : undefined}
                             style={{
+                                background: 'none',
+                                border: 'none',
+                                padding: 0,
                                 color: activeSection === link.id ? 'var(--color-green)' : 'var(--color-cream)',
                                 cursor: 'pointer',
                                 textTransform: 'uppercase',
                                 fontSize: '0.8rem',
+                                fontFamily: 'var(--font-secondary)',
                                 letterSpacing: '0.05em',
                                 transition: 'color 0.2s ease',
                                 fontWeight: activeSection === link.id ? 700 : 400,
@@ -132,12 +152,13 @@ const Navbar = () => {
                             className="nav-item"
                         >
                             {link.label}
-                        </span>
+                        </button>
                     ))}
                 </div>
 
                 <button
                     onClick={toggleLang}
+                    aria-label="Cambiar idioma / Switch language"
                     style={{
                         background: 'transparent',
                         border: '1px solid var(--color-green)',
@@ -166,6 +187,8 @@ const Navbar = () => {
                 <button
                     className="menu-button"
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+                    aria-expanded={isMenuOpen}
                     style={{
                         background: 'transparent',
                         border: 'none',
@@ -208,22 +231,29 @@ const Navbar = () => {
                     gap: '2rem',
                     zIndex: 90
                 }}
+                aria-hidden={!isMenuOpen}
             >
                 {navLinks.map(link => (
-                    <span
+                    <button
                         key={link.id}
+                        type="button"
+                        tabIndex={isMenuOpen ? 0 : -1}
                         onClick={() => scrollTo(link.id)}
+                        aria-current={activeSection === link.id ? 'true' : undefined}
                         style={{
+                            background: 'none',
+                            border: 'none',
                             color: activeSection === link.id ? 'var(--color-green)' : 'var(--color-cream)',
                             cursor: 'pointer',
                             textTransform: 'uppercase',
+                            fontFamily: 'var(--font-secondary)',
                             fontSize: '1.5rem',
                             letterSpacing: '0.1em',
                             fontWeight: activeSection === link.id ? 700 : 400,
                         }}
                     >
                         {link.label}
-                    </span>
+                    </button>
                 ))}
             </motion.div>
 
@@ -237,6 +267,7 @@ const Navbar = () => {
                     .menu-button { display: none !important; }
                 }
                 .nav-item:hover { color: var(--color-green) !important; }
+                nav button:focus-visible { outline: 2px solid var(--color-green); outline-offset: 3px; border-radius: 2px; }
             `}</style>
         </motion.nav>
     );

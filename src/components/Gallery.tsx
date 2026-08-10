@@ -1,13 +1,22 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+
+const slugify = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+const scrim = {
+    position: 'absolute' as const,
+    inset: 0,
+    background: 'linear-gradient(to top, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.15) 45%, transparent 70%)',
+    zIndex: 1,
+    pointerEvents: 'none' as const,
+};
 
 const Gallery = () => {
     const { t } = useTranslation();
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({ target: containerRef });
-    const navigate = useNavigate();
 
     // Horizontal drift for the gallery
     const xLeft = useTransform(scrollYProgress, [0, 1], ['0%', '-50%']);
@@ -42,15 +51,19 @@ const Gallery = () => {
                 {/* Row 1 moving left */}
                 <motion.div style={{ display: 'flex', gap: '2rem', x: xLeft, paddingLeft: '5vw', marginBottom: '2rem', width: '200vw' }}>
                     {row1Projects.map((p, i) => (
-                        <div
+                        <Link
                             key={i}
+                            to={`/project/${slugify(p.title)}`}
                             className="gallery-item glass-card distort-area"
-                            style={{ width: '40vw', height: '30vh', minWidth: '400px', backgroundImage: `url(${p.image})`, backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative', overflow: 'hidden', cursor: 'pointer', padding: 0 }}
-                            onClick={() => {
-                                const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-                                navigate(`/project/${slug}`);
-                            }}
+                            style={{ display: 'block', width: '40vw', height: '30vh', minWidth: '400px', position: 'relative', overflow: 'hidden', cursor: 'pointer', padding: 0 }}
                         >
+                            <img
+                                src={p.image}
+                                alt={`${p.title} — ${p.type}`}
+                                loading="lazy"
+                                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }}
+                            />
+                            <div style={scrim} />
                             <div
                                 className="hover-overlay"
                                 style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--color-green)', opacity: 0, transition: 'opacity 0.4s ease', zIndex: 1, mixBlendMode: 'multiply' }}
@@ -62,33 +75,35 @@ const Gallery = () => {
                                     <span style={{ fontSize: '0.8rem' }}>{p.year}</span>
                                 </div>
                             </div>
-                        </div>
+                        </Link>
                     ))}
                 </motion.div>
 
                 {/* Row 2 moving right */}
                 <motion.div style={{ display: 'flex', gap: '2rem', x: xRight, paddingLeft: '-5vw', width: '200vw', marginLeft: '-50vw' }}>
                     {row2Projects.map((p, i) => (
-                        <div
+                        <Link
                             key={i}
+                            to={p.link || `/project/${slugify(p.title)}`}
                             className="gallery-item glass-card distort-area"
-                            style={{ width: '30vw', height: '25vh', minWidth: '350px', backgroundColor: p.link ? 'rgba(255, 255, 255, 0.05)' : '#222', backgroundImage: p.image ? `url(${p.image})` : 'none', backgroundSize: 'cover', backgroundPosition: 'center', position: 'relative', overflow: 'hidden', cursor: 'pointer', border: p.link ? '0.5px solid rgba(255, 255, 255, 0.1)' : 'none', padding: 0 }}
-                            onClick={() => {
-                                if (p.link) {
-                                    navigate(p.link);
-                                } else {
-                                    const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-                                    navigate(`/project/${slug}`);
-                                }
-                            }}
+                            style={{ display: 'block', width: '30vw', height: '25vh', minWidth: '350px', backgroundColor: p.link ? 'rgba(255, 255, 255, 0.05)' : '#222', position: 'relative', overflow: 'hidden', cursor: 'pointer', border: p.link ? '0.5px solid rgba(255, 255, 255, 0.1)' : 'none', padding: 0 }}
                         >
+                            {p.image && (
+                                <img
+                                    src={p.image}
+                                    alt={`${p.title} — ${p.type}`}
+                                    loading="lazy"
+                                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }}
+                                />
+                            )}
+                            {!p.link && <div style={scrim} />}
                             <div
                                 className="hover-overlay"
                                 style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--color-green)', opacity: 0, transition: 'opacity 0.4s ease', zIndex: 1, mixBlendMode: 'multiply' }}
                             />
                             {p.link ? (
                                 <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', zIndex: 2 }}>
-                                    <h3 className="text-h2" style={{ color: 'var(--color-green)', margin: 0, fontWeight: 300 }}>+</h3>
+                                    <h3 className="text-h2" style={{ color: 'var(--color-green)', margin: 0, fontWeight: 300 }} aria-hidden="true">+</h3>
                                     <h3 className="text-h3" style={{ color: 'var(--color-cream)', margin: '0.5rem 0', textAlign: 'center' }}>{t('nav.archive')}</h3>
                                 </div>
                             ) : (
@@ -100,7 +115,7 @@ const Gallery = () => {
                                     </div>
                                 </div>
                             )}
-                        </div>
+                        </Link>
                     ))}
                 </motion.div>
 
