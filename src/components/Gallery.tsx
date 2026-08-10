@@ -64,10 +64,7 @@ const Gallery = () => {
                                 style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 0 }}
                             />
                             <div style={scrim} />
-                            <div
-                                className="hover-overlay"
-                                style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--color-green)', opacity: 0, transition: 'opacity 0.4s ease', zIndex: 1, mixBlendMode: 'multiply' }}
-                            />
+                            <div className="dots-overlay" />
                             <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '1.5rem', zIndex: 2 }}>
                                 <h3 className="text-h3" style={{ color: 'var(--color-cream)', margin: 0 }}>{p.title}</h3>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', color: 'rgba(235, 234, 229, 0.8)' }}>
@@ -97,10 +94,7 @@ const Gallery = () => {
                                 />
                             )}
                             {!p.link && <div style={scrim} />}
-                            <div
-                                className="hover-overlay"
-                                style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--color-green)', opacity: 0, transition: 'opacity 0.4s ease', zIndex: 1, mixBlendMode: 'multiply' }}
-                            />
+                            <div className="dots-overlay" />
                             {p.link ? (
                                 <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '1.5rem', zIndex: 2 }}>
                                     <h3 className="text-h2" style={{ color: 'var(--color-green)', margin: 0, fontWeight: 300 }} aria-hidden="true">+</h3>
