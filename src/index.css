@@ -285,6 +285,32 @@ html.lenis {
   transform: scale(1.05);
 }
 
+/* Puntos halftone al hover en las tarjetas de la galería — mecanismo adaptado
+   del componente HoverDotsCard de Lemon Drop Design System (misma casa, otra
+   marca), re-skineado con los tokens de este sitio: sin borde grueso ni sombra
+   plana neo-pop, solo el relleno de puntos en verde musgo y un lift sutil que
+   respeta la curva cinematográfica ya definida en .glass-card. */
+.gallery-item .dots-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(89, 150, 49, 0.5) 1.6px, transparent 1.8px);
+  background-size: 12px 12px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gallery-item:hover,
+.gallery-item:focus-visible {
+  transform: translateY(-6px);
+}
+
+.gallery-item:hover .dots-overlay,
+.gallery-item:focus-visible .dots-overlay {
+  opacity: 1;
+}
+
 /* Foco visible para navegación por teclado — el cursor custom no debe dejar
    a los usuarios de teclado sin ninguna señal de dónde están parados. */
 button:focus-visible,
